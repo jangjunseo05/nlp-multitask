@@ -31,8 +31,6 @@ Run `main.ipynb` in this repository in Colab or a local Jupyter environment. Run
 
 Part-2 first installs `pronouncing` and `bert_score` (not used in Part-1). After a full run, each folder holds the model weights (`.pt`) and, in its `predictions` folder, the predictions on the test data as `.csv` files.
 
-> The outputs currently included in this repository were produced in debugging runs with arbitrary data and hyperparameters.
-
 ## Part-1
 The fill-in-the-code assignment in the `nlp2025-1_part1` folder.
 
