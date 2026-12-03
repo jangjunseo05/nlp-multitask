@@ -212,7 +212,7 @@ def save_model(model, optimizer, args, config, filepath):
 # 모델 학습 함수
 def train(args):
   device = torch.device('cuda') if args.use_gpu else torch.device('cpu')
-  wandb.login(key="24401929caaf123d1efe18d29a5e6a4f27e273a1")    # wandb 로그인
+  wandb.login()    # wandb 로그인 (API 키는 환경변수 WANDB_API_KEY)
   wandb.init(project="nlproj", name="sentiment_task", config=vars(args))
 
   # 학습 및 검증 데이터 로드

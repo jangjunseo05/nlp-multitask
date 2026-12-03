@@ -334,7 +334,7 @@ class EarlyStopping:
 # Joint 학습 함수 (SST + cascade 구조)
 def train_joint(args):
     device = torch.device('cuda') if args.use_gpu else torch.device('cpu')
-    wandb.login(key="24401929caaf123d1efe18d29a5e6a4f27e273a1")    # wandb 로그인
+    wandb.login()    # wandb 로그인 (API 키는 환경변수 WANDB_API_KEY)
     wandb.init(project="nlproj", name="sst_joint_training", config=vars(args))
 
     # 데이터 로딩
@@ -520,7 +520,7 @@ def full_cascade_inference(args):
 def train(args):
 
   device = torch.device('cuda') if args.use_gpu else torch.device('cpu')
-  wandb.login(key="24401929caaf123d1efe18d29a5e6a4f27e273a1")
+  wandb.login()  # API 키는 환경변수 WANDB_API_KEY
   wandb.init(project="nlproj", name="sentiment_task", config=vars(args))
 
   # 데이터 로드 및 DataLoader 생성
