@@ -1,30 +1,24 @@
-# Multi-task NLP with GPT-2: Bridging the Gap between Model and Human Expectation
+# Multi-task NLP with GPT-2 — Sentiment Classification · Paraphrase Detection
 
 ## 📌 Project Overview
-This project explores the boundaries of **Human-AI Interaction** by implementing a multi-task NLP system using GPT-2. The focus was on bridging the gap between model capacity and the inherent ambiguity of human-generated data across three tasks: Sentiment Classification, Paraphrase Detection, and Sonnet Generation.
+For an NLP course assignment, I completed a GPT-2 code skeleton by filling in its core operations (self-attention, transformer layer, AdamW, etc.), then fine-tuned it with a different technique for each task.
 
-## 🛠️ Key Research Points & Decisions
+## 🛠️ Techniques by Task
 
-### 1️⃣ Sentiment Classification: Overcoming Imbalance
-- **Strategy:** Implemented a **Coarse-to-Fine Cascade model** (2-stage & 3-stage) and data rephrasing techniques.
-- **Research Decision:** After empirical evaluation, I opted for the **2-stage model** as the final architecture.My analysis showed that deeper cascades (3-stage) suffered from **error propagation**, proving that model complexity must be balanced with training stability in fine-grained tasks.
+### 1️⃣ Sentiment Classification (SST-5)
+- Duplicated sentences of the three small classes (very negative, neutral, very positive) in the training data to bring each class to about the average size (oversampling, 8,544 → 9,664).
+- Also tested a two-stage Joint-Cascade classifier, but it scored below a single model (macro F1 0.424 vs 0.440), so the single model was kept.
 
-### 2️⃣ Paraphrase Detection: Efficiency & Precision 
-- **Strategy:** Applied **LoRA (Low-Rank Adaptation)** for parameter-efficient fine-tuning and **Hard Negative Priority (HNP)** training.
-- **Research Decision:** Analyzed the **trade-off between confidence and noise** in HNP. While HNP targets difficult samples, I discovered that training on high-confidence incorrect samples can sometimes act as noise, leading to a refined strategy of merging hard negatives with original training data.
+### 2️⃣ Paraphrase Detection (Quora)
+- Trained only 0.65% of all parameters with LoRA (r=8).
+- Also tested Hard Negative retraining (one more epoch on confidently wrong examples, confidence > 0.7, mixed with some low-confidence correct ones), but it scored below the baseline.
 
-### 3️⃣ Sonnet Generation: Aligning with Human Constraints 
-- **Strategy:** Developed a Shakespearean sonnet generator incorporating a custom **Rhyme Loss** based on the cosine similarity of end-word embeddings.
-- **Research Decision:** Implemented a 14-line post-processing logic to ensure structural fidelity. This resulted in a **significant improvement in Rhyme Accuracy (0.00 → 0.12)** without degrading semantic coherence (BERTScore), demonstrating the efficacy of enforcing poetic constraints in generative models.
+## 📊 Results (dev)
+* **Sentiment:** SST-5 macro F1 0.411 → 0.440 (oversampling), accuracy 0.461 → 0.451
+* **Paraphrase:** LoRA accuracy 0.829
 
-## 📊 Results & Honest Evaluation
-* **Sentiment:** While rephrasing improved the F1-score (0.41 → 0.44), the Cascade structure revealed a bottleneck in the coarse classifier's accuracy.
-* **Paraphrase:** Baseline GPT-2 (5 epoch) remained more stable than HNP-only tuning, highlighting the sensitivity of confidence thresholds in sample selection.
-* **Sonnet:** Successfully reduced Perplexity (35.68 → 34.15) and improved structural completedness, though qualitative analysis still shows challenges in long-term semantic flow.
+> The repository also contains code for the sonnet generation task.
 
-## 💡 Human-centered Insights
-This project reinforced my perspective that AI struggles not due to capacity, but due to the inherent ambiguity and noise in human-generated data.
-  
 ## Guide
 이 저장소의 `main.ipynb`를 Colab 또는 로컬 Jupyter 환경에서 실행하여 프로젝트를 확인할 수 있습니다.<br>
 main.ipynb 파일에 들어가서 위부터 Shift + Enter만 입력하면 Part-1부터 Part-2까지 모델의 학습, 모델 가중치 저장, test output csv 저장을 진행하도록 jupyter notebook을 작성했습니다.
