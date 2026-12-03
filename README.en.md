@@ -19,6 +19,11 @@ For an NLP course assignment, I completed a GPT-2 code skeleton by filling in it
 
 > The repository also contains code for the sonnet generation task.
 
+### Differences from the submitted final report and slides
+This README and the portfolio were written after re-checking the code and data in this repository, so some parts differ from the submitted report and slides.
+- **Sentiment:** The report called it "rephrasing augmentation", but the sentences added to the training data are exact copies of existing ones, so it is described here as oversampling. The two-stage Cascade scored below a single model, so results are reported for the single model.
+- **Sonnet generation:** Because of the training data format, the rhyme loss was found not to take effect during training, so the report's sonnet results are not included.
+
 ## Guide
 이 저장소의 `main.ipynb`를 Colab 또는 로컬 Jupyter 환경에서 실행하여 프로젝트를 확인할 수 있습니다.<br>
 main.ipynb 파일에 들어가서 위부터 Shift + Enter만 입력하면 Part-1부터 Part-2까지 모델의 학습, 모델 가중치 저장, test output csv 저장을 진행하도록 jupyter notebook을 작성했습니다.
