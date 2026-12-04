@@ -18,6 +18,8 @@ For an NLP course assignment, I completed a GPT-2 code skeleton by filling in it
 ## 📊 Results (dev)
 * **Sentiment:** SST-5 macro F1 0.411 → 0.440 (oversampling), accuracy 0.461 → 0.451
 * **Paraphrase:** LoRA accuracy 0.829
+* The committed `predictions/classification/base/full-model-sst-dev-out.csv` is from a different run than the figures above (macro F1 0.4495).
+* Paraphrase detection applies PEFT LoRA to Hugging Face `GPT2Model`; the GPT-2 completed from the code skeleton is used for sentiment classification.
 
 > The repository also contains code for the sonnet generation task.
 

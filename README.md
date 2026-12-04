@@ -18,6 +18,8 @@ NLP 수업 과제로, 주어진 GPT-2 코드 틀의 빈 핵심 연산(셀프 어
 ## 📊 결과 (dev)
 * **감성 분류:** SST-5 매크로 F1 0.411 → 0.440 (오버샘플링), 정확도 0.461 → 0.451
 * **패러프레이즈:** LoRA 정확도 0.829
+* 저장소의 `predictions/classification/base/full-model-sst-dev-out.csv`는 위 수치와 다른 실행의 결과입니다(매크로 F1 0.4495).
+* 패러프레이즈 탐지는 Hugging Face `GPT2Model`에 PEFT LoRA를 적용했고, 코드 틀을 채워 완성한 GPT-2는 감성 분류에 사용했습니다.
 
 > 저장소에는 소넷 생성 과제 코드도 포함되어 있습니다.
 
